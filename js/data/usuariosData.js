@@ -22,7 +22,7 @@ const jsonUsuarios = `[
       "apellido" : "Olano",
       "usuario":"jolano",
       "contrasena":"9012Ijkl"
-   }
+   },
 
     {
       "id":4,
@@ -30,7 +30,7 @@ const jsonUsuarios = `[
       "apellido" : "Vera",
       "usuario":"noravera50",
       "contrasena":"vidabuena1234"
-   }
+   },
 
     {
       "id":5,
