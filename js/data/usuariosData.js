@@ -23,6 +23,22 @@ const jsonUsuarios = `[
       "usuario":"jolano",
       "contrasena":"9012Ijkl"
    }
+
+    {
+      "id":4,
+      "nombre" : "Nora",
+      "apellido" : "Vera",
+      "usuario":"noravera50",
+      "contrasena":"vidabuena1234"
+   }
+
+    {
+      "id":5,
+      "nombre" : "Monica",
+      "apellido" : "Toro",
+      "usuario":"monicahablalo",
+      "contrasena":"vidabuena1234"
+   }
 ]`;
 
 localStorage.setItem("usuariosLogin", jsonUsuarios);
