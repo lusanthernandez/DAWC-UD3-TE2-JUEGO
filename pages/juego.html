@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/estilos.css">
+    <title>Piedra, Papel o Tijera, Juego</title>
+</head>
+<body>
+    <!-- PANTALLA : JUEGO -->
+    <div id="pantallaJuego">
+            <h2>✊✋✌️ PIEDRA, PAPEL O TIJERA</h2>
+
+            <!-- Temporizador -->
+            <div class="temporizador">
+                <div class="temporizador-label">⏱️ TIEMPO RESTANTE</div>
+                <div class="temporizador-tiempo" id="temporizador"></div>
+            </div>
+
+            <!-- Info del nivel cargado desde localStorage -->
+            <div class="info-nivel" id="infoNivel">
+                <span id="textoNivel">Cargando nivel...</span>
+            </div>
+
+            <!-- Marcador de victorias -->
+            <div class="marcador">
+                <div class="jugador-marcador">
+                    <div class="nombre-jugador" id="nombre-jugador"></div>
+                    <div class="puntos-jugador" id="puntosJugador">0</div>
+                </div>
+                <div class="jugador-marcador">
+                    <div class="nombre-jugador">ORDENADOR</div>
+                    <div class="puntos-jugador" id="puntosOrdenador">0</div>
+            </div>
+            </div>
+
+            <div class="ronda-actual" id="rondaActual">Ronda 1</div>
+            
+            <!-- Área de batalla -->
+            <div class="area-batalla" id="areaBatalla">
+                <div class="eleccion-mostrada" id="zonaJugador">
+                    <div class="titulo">¡Atrapa tu elección!</div>
+                    <div class="emoji" id="eleccionJugador">❓</div>
+                </div>
+                <div class="vs">VS</div>
+                <div class="eleccion-mostrada">
+                    <div class="titulo">Ordenador:</div>
+                    <div class="emoji" id="eleccionOrdenador">❓</div>
+                </div>
+            </div>
+
+            <div class="mensaje-ronda" id="mensajeRonda">¡Pasa el mouse sobre el ❓ para empezar!</div>
+
+    </div>
+    <script type="module" src="../js/controller/juego.controller.js"></script>
+</body>
+</html>

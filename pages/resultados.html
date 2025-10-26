@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/estilos.css">
+    <title>Piedra, Papel o Tijera, Resultados</title>
+</head>
+<body>
+
+    <!-- PANTALLA : DE RESULTADOS -->
+    <div id="pantallaResultado">
+            <div class="mensaje-resultado" id="mensajeResultado"></div>
+            
+            <!-- Area de resultados -->
+            <div class="estadisticas-resultado">
+                <h3 class="resultadosFinales">📊 RESULTADOS FINALES</h3>
+
+                <div class="item-estadistica">
+                    <span class="etiqueta-estadistica">Nivel jugado:</span>
+                    <span class="valor-estadistica" id="modoFinal"></span>
+                </div>
+
+                <div class="item-estadistica">
+                    <span class="etiqueta-estadistica" id="victoriasNombreJugador"></span>
+                    <span class="valor-estadistica" id="victoriasJugadorFinal"></span>
+                </div>
+
+                <div class="item-estadistica">
+                    <span class="etiqueta-estadistica">Derrotas:</span>
+                    <span class="valor-estadistica" id="derrotas"></span>
+                </div>
+
+                <div class="item-estadistica">
+                    <span class="etiqueta-estadistica">Empates:</span>
+                    <span class="valor-estadistica" id="empatesFinal"></span>
+                </div>
+
+                <div class="item-estadistica">
+                    <span class="etiqueta-estadistica">Total de rondas:</span>
+                    <span class="valor-estadistica" id="rondasTotales"></span>
+                </div>
+
+                <div class="item-estadistica">
+                    <span class="etiqueta-estadistica">Puntuación total:</span>
+                    <span class="valor-estadistica" id="puntosTotales"></span>
+                </div>
+            </div>
+
+            <!-- Botones de opciones finales -->
+            <div class="grupo-botones">
+                <button class="boton" id="botonJugarDeNuevo">🔄 JUGAR DE NUEVO</button>
+                <button class="boton boton-secundario" id="botonCambiarModo">⚙️ CAMBIAR MODO</button>
+                <button class="boton boton-secundario" id="botonSalir">🚪 SALIR</button>
+            </div>
+    </div>
+    <script type="module" src="../js/controller/resultados.controller.js"></script>
+</body>
+</html>

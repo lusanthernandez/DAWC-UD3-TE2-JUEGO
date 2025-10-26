@@ -1,0 +1,671 @@
+/* ========== ESTILOS BASE hablame ========== */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+} 
+
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+    min-height: 100vh; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    padding: 20px; 
+} 
+
+.contenedor { 
+    width: 100%; 
+    max-width: 650px; 
+} 
+
+/* ========== ANIMACIONES ========== */
+@keyframes aparecer { 
+    from { 
+        opacity: 0; 
+        transform: translateY(-30px); 
+    } 
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    } 
+}
+
+@keyframes pulsar {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes girar {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes parpadeo {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* ========== PANTALLAS PRINCIPALES ========== */
+#pantallaLogin,
+#pantallaBienvenida,
+#pantallaJuego,
+#pantallaResultado {
+    background: rgba(255, 255, 255, 0.95); 
+    border-radius: 20px; 
+    padding: 40px 35px; 
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); 
+    animation: aparecer 0.5s ease-out; 
+}
+
+/* ========== TIPOGRAFÍA ========== */
+h1, h2 { 
+    color: #333; 
+    text-align: center; 
+    font-size: 1.8em; 
+    margin-bottom: 10px; 
+    font-weight: 700; 
+}
+
+h3 {
+    color: #667eea;
+    font-size: 1.2em;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+/* ========== PANTALLA LOGIN ========== */
+#pantallaLogin > p { 
+    text-align: center; 
+    color: #666; 
+    margin-bottom: 30px; 
+    font-size: 1.1em; 
+} 
+
+#formularioLogin { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 20px; 
+} 
+
+.grupo-input { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 8px; 
+} 
+
+.grupo-input label { 
+    color: #333; 
+    font-weight: 600; 
+    font-size: 0.95em; 
+} 
+
+.grupo-input input { 
+    padding: 14px 16px; 
+    border: 2px solid #e0e0e0; 
+    border-radius: 10px; 
+    font-size: 1em; 
+    transition: all 0.3s ease; 
+    background: white; 
+} 
+
+.grupo-input input:focus { 
+    outline: none; 
+    border-color: #667eea; 
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); 
+} 
+
+.grupo-input input::placeholder { 
+    color: #aaa; 
+} 
+
+/* ========== BOTONES ========== */
+.boton,
+.boton-inicio { 
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+    color: white; 
+    border: none; 
+    padding: 16px; 
+    border-radius: 10px; 
+    font-size: 1.1em; 
+    font-weight: 700; 
+    cursor: pointer; 
+    margin-top: 10px; 
+    transition: all 0.3s ease; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+    width: 100%;
+} 
+
+.boton:hover,
+.boton-inicio:hover { 
+    transform: translateY(-2px); 
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4); 
+} 
+
+.boton:active,
+.boton-inicio:active { 
+    transform: translateY(0); 
+} 
+
+/* ========== MENSAJES ========== */
+#mensaje { 
+    text-align: center; 
+    margin-top: 15px; 
+    padding: 10px; 
+    border-radius: 8px; 
+    font-weight: 500; 
+    font-size: 0.9em; 
+} 
+
+#mensaje.error { 
+    background: #fee; 
+    color: #c33; 
+    border: 1px solid #fcc; 
+} 
+
+#mensaje.exito { 
+    background: #efe; 
+    color: #3c3; 
+    border: 1px solid #cfc; 
+} 
+
+/* ========== PANTALLA BIENVENIDA ========== */
+.instrucciones {
+    background: linear-gradient(135deg, #f5f7ff 0%, #f0f2ff 100%);
+    padding: 25px;
+    border-radius: 15px;
+    margin: 25px 0;
+    border: 2px solid #e0e5ff;
+}
+
+.objetivo {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+    font-size: 1em;
+    border-left: 4px solid #667eea;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.instrucciones ul {
+    list-style: none;
+    margin-top: 15px;
+}
+
+.instrucciones li {
+    padding: 10px 0;
+    padding-left: 25px;
+    position: relative;
+    color: #555;
+    line-height: 1.6;
+}
+
+.instrucciones li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: #667eea;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+/* ========== REGLAS DEL JUEGO ========== */
+.reglas-juego {
+    background: linear-gradient(135deg, #fff5f5 0%, #fff0f0 100%);
+    padding: 25px;
+    border-radius: 15px;
+    margin: 25px 0;
+    border: 2px solid #ffe0e0;
+}
+
+.regla-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    margin: 8px 0;
+    background: white;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.regla-item span:nth-child(1),
+.regla-item span:nth-child(3) {
+    font-size: 1.1em;
+    color: #333;
+}
+
+.regla-item span:nth-child(2) {
+    color: #667eea;
+    font-size: 0.85em;
+    letter-spacing: 1px;
+}
+
+/* ========== SELECTOR DE NIVEL ========== */
+.selector-nivel {
+    background: linear-gradient(135deg, #fffef5 0%, #fffbf0 100%);
+    padding: 25px;
+    border-radius: 15px;
+    margin: 25px 0;
+    border: 2px solid #fff0e0;
+}
+
+.opcion-nivel {
+    display: block;
+    margin: 12px 0;
+    padding: 15px 18px;
+    background: white;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid #e0e0e0;
+    position: relative;
+}
+
+.opcion-nivel:hover {
+    border-color: #667eea;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.15);
+    transform: translateY(-2px);
+}
+
+.opcion-nivel input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.opcion-nivel input[type="radio"]:checked + span {
+    color: #667eea;
+}
+
+.opcion-nivel input[type="radio"]:checked ~ span::before {
+    content: "✓";
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    background: #667eea;
+    color: white;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.opcion-nivel span {
+    display: block;
+    line-height: 1.8;
+    color: #555;
+}
+
+.opcion-nivel strong {
+    color: #333;
+    font-size: 1.1em;
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* ========== PANTALLA DE JUEGO ========== */
+#pantallaJuego {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Temporizador */
+.temporizador {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    margin: 20px 0;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+.temporizador-label {
+    font-size: 0.9em;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    opacity: 0.9;
+}
+
+.temporizador-tiempo {
+    font-size: 3em;
+    font-weight: 800;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    animation: pulsar 1s infinite;
+}
+
+.temporizador-tiempo.urgente {
+    animation: parpadeo 0.5s infinite;
+    color: #ffeb3b;
+}
+
+/* Info del nivel */
+.info-nivel {
+    background: linear-gradient(135deg, #f5f7ff 0%, #e8ecff 100%);
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    margin: 15px 0;
+    border: 2px solid #d0d8ff;
+    font-weight: 600;
+    color: #667eea;
+}
+
+/* Marcador */
+.marcador {
+    display: flex;
+    justify-content: space-around;
+    margin: 25px 0;
+    gap: 20px;
+}
+
+.jugador-marcador {
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border: 2px solid #e0e0e0;
+    transition: all 0.3s ease;
+}
+
+.jugador-marcador:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.2);
+}
+
+.nombre-jugador {
+    font-size: 0.9em;
+    color: #666;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.puntos-jugador {
+    font-size: 2.5em;
+    font-weight: 800;
+    color: #667eea;
+    text-shadow: 2px 2px 4px rgba(102, 126, 234, 0.1);
+}
+
+/* Ronda actual */
+.ronda-actual {
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #764ba2;
+    margin: 20px 0;
+    padding: 10px;
+    background: linear-gradient(135deg, #f5f0ff 0%, #f0e8ff 100%);
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Área de batalla */
+.area-batalla {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0;
+    gap: 15px;
+}
+
+.eleccion-mostrada {
+    flex: 1;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    border: 3px solid #e0e0e0;
+    transition: all 0.3s ease;
+}
+
+.eleccion-mostrada:hover {
+    border-color: #667eea;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+}
+
+.eleccion-mostrada .titulo {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.eleccion-mostrada .emoji {
+    font-size: 4em;
+    margin: 10px 0;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+#zonaJugador .emoji:hover {
+    transform: scale(1.2) rotate(10deg);
+}
+
+.vs {
+    font-size: 1.5em;
+    font-weight: 800;
+    color: #764ba2;
+    padding: 10px;
+    text-shadow: 2px 2px 4px rgba(102, 126, 234, 0.3);
+}
+
+/* Mensaje de ronda */
+.mensaje-ronda {
+    text-align: center;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1.1em;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+.mensaje-ronda.ganaste { 
+    background: #d4edda; 
+    color: #155724; 
+    border: 2px solid #c3e6cb;
+}
+
+.mensaje-ronda.perdiste { 
+    background: #f8d7da; 
+    color: #721c24; 
+    border: 2px solid #f5c6cb;
+}
+
+.mensaje-ronda.empate { 
+    background: #fff3cd; 
+    color: #856404; 
+    border: 2px solid #ffeaa7;
+}
+
+/* ========== PANTALLA DE RESULTADOS ========== */
+#pantallaResultado {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.mensaje-resultado {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    font-size: 1.8em;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    animation: aparecer 0.6s ease-out;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mensaje-resultado.victoria {
+    background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+}
+
+.mensaje-resultado.derrota {
+    background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+}
+
+.mensaje-resultado.empate {
+    background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+}
+
+.estadisticas-resultado {
+    background: linear-gradient(135deg, #f5f7ff 0%, #f0f2ff 100%);
+    padding: 25px;
+    border-radius: 15px;
+    margin: 20px 0;
+    border: 2px solid #e0e5ff;
+}
+
+.resultadosFinales {
+    color: #667eea;
+    font-size: 1.3em;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.item-estadistica {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    margin: 6px 0;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.etiqueta-estadistica {
+    font-weight: 600;
+    color: #555;
+    font-size: 1em;
+}
+
+.valor-estadistica {
+    font-weight: 800;
+    color: #667eea;
+    font-size: 1.3em;
+    padding: 5px 15px;
+    background: linear-gradient(135deg, #f5f7ff 0%, #e8ecff 100%);
+    border-radius: 8px;
+}
+
+.grupo-botones {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.boton-secundario {
+    background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+}
+
+.boton-secundario:hover {
+    box-shadow: 0 8px 20px rgba(108, 117, 125, 0.4);
+}
+
+/* ========== DISEÑO ADAPTABLE PARA DIFERENTES PANTALLAS ========== */
+@media (max-width: 768px) {
+    .area-batalla {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .vs {
+        transform: rotate(90deg);
+        margin: 10px 0;
+    }
+    
+    .marcador {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .eleccion-mostrada .emoji {
+        font-size: 3em;
+    }
+}
+
+@media (max-width: 480px) { 
+    #pantallaLogin,
+    #pantallaBienvenida,
+    #pantallaJuego,
+    #pantallaResultado { 
+        padding: 30px 25px; 
+    } 
+     
+    h1, h2 { 
+        font-size: 1.5em; 
+    } 
+     
+    #pantallaLogin > p { 
+        font-size: 1em; 
+    }
+    
+    .temporizador-tiempo {
+        font-size: 2.5em;
+    }
+    
+    .puntos-jugador {
+        font-size: 2em;
+    }
+    
+    .instrucciones,
+    .reglas-juego,
+    .selector-nivel {
+        padding: 20px;
+    }
+    
+    .opcion-nivel {
+        padding: 15px;
+    }
+    
+    .mensaje-resultado {
+        font-size: 1.3em;
+        padding: 20px;
+    }
+    
+    .grupo-botones {
+        gap: 12px;
+    }
+}

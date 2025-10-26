@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/estilos.css">
+    <title>Piedra, Papel o Tijera</title>
+</head>
+<body>
+    
+    <div class="contenedor">
+    <!-- PANTALLA: LOGIN -->
+        <div id="pantallaLogin">
+            <h1>✊✋✌️ PIEDRA, PAPEL O TIJERA</h1>
+            <p>¡El clásico juego de siempre!</p>
+
+            <!-- Pedimimos el usuario y la contraseña -->
+            <form id="formularioLogin">
+            <div class="grupo-input">
+                <label for="inputUsuario">👤 Usuario:</label>
+                <input type="text" id="inputUsuario" required placeholder="Ingresa tu nombre">
+            </div>
+
+            <div class="grupo-input">
+                <label for="inputContrasena">🔒 Contraseña:</label>
+                <input type="password" id="inputContrasena" required placeholder="Ingresa tu contraseña">
+            </div>
+
+            <button type="submit" class="boton">ENTRAR</button>
+            <p id="mensaje"></p>
+            </form>
+        </div>
+    </div>
+    <!-- Conectamos con el script usuarioLogin.service -->
+    <script type="module" src="js/services/usuarioLogin.service.js"></script>
+</body>
+</html>

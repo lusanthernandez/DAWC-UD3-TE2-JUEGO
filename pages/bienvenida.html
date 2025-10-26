@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/estilos.css">
+    <title>Piedra, Papel o Tijera, Bienvenida</title>
+</head>
+<body>
+    
+    <div class="contenedor">
+        
+    <!-- PANTALLA : BIENVENIDA -->
+    <div id="pantallaBienvenida">
+        <h1>✊✋✌️ PIEDRA, PAPEL O TIJERA</h1>
+        
+        <!-- INSTRUCCIONES DEL JUEGO -->
+        <div class="instrucciones">
+            <h3>📋 INSTRUCCIONES DEL JUEGO</h3>
+            
+            <div class="objetivo">
+                🎯 <strong>OBJETIVO:</strong> Gana la mayor cantidad de rondas en 30 segundos
+            </div>
+            
+            <ul>
+                <li><strong>Tienes 30 segundos</strong> para jugar tantas rondas como puedas</li>
+                <li>Elige entre <strong>Piedra (✊)</strong>, <strong>Papel (✋)</strong> o <strong>Tijera (✌️)</strong></li>
+                <li>La computadora hará su elección al mismo tiempo</li>
+                <li>Gana puntos por cada victoria</li>
+                <li>Cuando se acabe el tiempo, verás tus resultados</li>
+            </ul>
+        </div>
+
+        <!-- REGLAS DEL JUEGO -->
+        <div class="reglas-juego">
+            <h3>📜 REGLAS:</h3>
+            <div class="regla-item">
+                <span>✊ Piedra</span>
+                <span>GANA A</span>
+                <span>✌️ Tijera</span>
+            </div>
+            <div class="regla-item">
+                <span>✋ Papel</span>
+                <span>GANA A</span>
+                <span>✊ Piedra</span>
+            </div>
+            <div class="regla-item">
+                <span>✌️ Tijera</span>
+                <span>GANA A</span>
+                <span>✋ Papel</span>
+            </div>
+        </div>
+
+        <!-- SELECCIÓN DE NIVEL (PUNTOS EXTRA) -->
+        <div class="selector-nivel">
+            <h3>🏆 SELECCIONA EL NIVEL DE DIFICULTAD</h3>
+            
+            <label class="opcion-nivel">
+                <input type="radio" name="nivel" value="principiante" checked>
+                <span>
+                    <strong>🟢 PRINCIPIANTE</strong>
+                    • Tiempo: 30 segundos<br>
+                    • Objetivo: 5 victorias<br>
+                    • Puntos por victoria: 1
+                </span>
+            </label>
+            
+            <label class="opcion-nivel">
+                <input type="radio" name="nivel" value="intermedio">
+                <span>
+                    <strong>🟡 INTERMEDIO</strong>
+                    • Tiempo: 25 segundos<br>
+                    • Objetivo: 7 victorias<br>
+                    • Puntos por victoria: 2
+                </span>
+            </label>
+            
+            <label class="opcion-nivel">
+                <input type="radio" name="nivel" value="avanzado">
+                <span>
+                    <strong>🔴 AVANZADO</strong>
+                    • Tiempo: 20 segundos<br>
+                    • Objetivo: 10 victorias<br>
+                    • Puntos por victoria: 3
+                </span>
+            </label>
+        </div>
+
+        <!-- BOTÓN DE INICIO -->
+        <button class="boton-inicio" id="botonInicio">
+            🎮 COMENZAR JUEGO
+        </button>
+    </div>
+    <script type="module" src="../js/controller/bienvenida.controller.js"></script>
+</body>
+</html>
